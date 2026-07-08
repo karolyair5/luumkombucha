@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUÚM Kombucha — Kombucha artesanal para ti</title>
+<meta name="description" content="LUÚM Kombucha, bebidas fermentadas 100% orgánicas y artesanales a base de té. Té Verde, Té de Jazmín y Té Negro. Pedidos a domicilio en Aguascalientes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#faf6ee;
+    --cream-2:#f2ecdf;
+    --ink:#231f18;
+    --ink-soft:#4a453b;
+    --green:#a7c47c;
+    --green-dark:#7fa155;
+    --pink:#e582c0;
+    --pink-dark:#c85ea1;
+    --orange:#e08a2e;
+    --orange-dark:#c26f1a;
+    --line: rgba(35,31,24,0.12);
+    --shadow: 0 20px 50px -20px rgba(35,31,24,0.25);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--green);color:var(--ink);}
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:var(--cream-2);}
+  ::-webkit-scrollbar-thumb{background:var(--green-dark);border-radius:10px;}
+
+  h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:500;line-height:1.05;letter-spacing:-0.01em;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1200px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;
+    font-weight:700;color:var(--ink-soft);
+  }
+  .eyebrow::before{content:'';width:22px;height:2px;background:var(--orange);display:inline-block;}
+
+  /* ---------- decorative shapes (from the logo language) ---------- */
+  .blob-leaf{width:1em;height:1em;background:var(--green);display:inline-block;border-radius:0 100% 100% 100%;}
+  .bg-decor{position:absolute;pointer-events:none;opacity:0.5;filter:blur(0px);}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;width:100%;z-index:100;
+    padding:18px 0;
+    background:rgba(250,246,238,0.7);
+    backdrop-filter:blur(14px) saturate(140%);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid transparent;
+    transition:border-color .4s ease, padding .4s ease, background .4s ease;
+  }
+  header.nav.scrolled{
+    border-bottom:1px solid var(--line);
+    padding:12px 0;
+    background:rgba(250,246,238,0.92);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;}
+  .nav-logo{display:flex;align-items:center;gap:10px;}
+  .nav-logo img{height:64px;width:auto;transition:height .4s ease;}
+  header.nav.scrolled .nav-logo img{height:52px;}
+  nav ul{list-style:none;display:flex;gap:34px;}
+  nav ul li a{
+    font-size:0.88rem;font-weight:600;color:var(--ink-soft);
+    position:relative;padding:4px 0;
+  }
+  nav ul li a::after{
+    content:'';position:absolute;left:0;bottom:-2px;width:0;height:2px;
+    background:var(--orange);transition:width .3s ease;
+  }
+  nav ul li a:hover{color:var(--ink);}
+  nav ul li a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--ink);color:var(--cream);
+    padding:10px 20px;border-radius:100px;font-size:0.85rem;font-weight:700;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:transform .3s ease, background .3s ease;
+  }
+  .nav-cta:hover{background:var(--green-dark);transform:translateY(-2px);}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+  .nav-toggle span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;transition:.3s;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;align-items:center;
+    position:relative;
+    padding:140px 0 100px;
+    overflow:hidden;
+  }
+  .hero-grain{
+    position:absolute;inset:0;
+    background-image:radial-gradient(circle at 15% 20%, rgba(167,196,124,0.35), transparent 40%),
+                      radial-gradient(circle at 85% 15%, rgba(229,130,192,0.28), transparent 45%),
+                      radial-gradient(circle at 75% 85%, rgba(224,138,46,0.25), transparent 45%);
+    z-index:0;
+  }
+  .hero-inner{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center;
+  }
+  .hero-tag{margin-bottom:22px;}
+  .hero h1{
+    font-size:clamp(3rem, 6.5vw, 5.6rem);
+    color:var(--ink);
+  }
+  .hero h1 em{
+    font-style:italic;color:var(--green-dark);
+  }
+  .hero p.lede{
+    margin-top:26px;max-width:480px;
+    font-size:1.15rem;line-height:1.6;color:var(--ink-soft);
+  }
+  .hero-ctas{display:flex;gap:16px;margin-top:38px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:16px 30px;border-radius:100px;
+    font-weight:700;font-size:0.95rem;
+    transition:transform .35s cubic-bezier(.2,.9,.3,1), box-shadow .35s ease, background .35s ease;
+    cursor:pointer;border:none;
+  }
+  .btn-primary{background:var(--ink);color:var(--cream);box-shadow:var(--shadow);}
+  .btn-primary:hover{transform:translateY(-4px);background:var(--green-dark);}
+  .btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--ink);}
+  .btn-outline:hover{background:var(--ink);color:var(--cream);transform:translateY(-4px);}
+
+  .hero-visual{position:relative;display:flex;justify-content:center;align-items:center;height:560px;}
+  .hero-visual img{
+    position:absolute;
+    border-radius:26px;
+    box-shadow:0 40px 70px -25px rgba(35,31,24,0.35);
+    object-fit:cover;
+  }
+  .hv-1{width:230px;height:340px;left:8%;top:10%;z-index:2;transform:rotate(-8deg);}
+  .hv-2{width:250px;height:370px;right:2%;top:22%;z-index:3;transform:rotate(6deg);}
+  .hv-3{width:190px;height:280px;left:32%;bottom:0%;z-index:4;transform:rotate(-2deg);}
+
+  .hero-badge{
+    position:absolute;z-index:5;
+    background:var(--cream);border:1.5px solid var(--line);
+    border-radius:100px;padding:10px 18px;
+    font-size:0.78rem;font-weight:700;letter-spacing:0.04em;
+    box-shadow:0 15px 30px -12px rgba(35,31,24,0.25);
+    display:flex;align-items:center;gap:8px;
+  }
+  .hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green-dark);}
+  .badge-organic{top:2%;right:20%;}
+  .badge-artesanal{bottom:6%;left:0%;}
+
+  .scroll-cue{
+    position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-soft);
+    z-index:3;
+  }
+  .scroll-cue .line{width:1px;height:36px;background:var(--ink-soft);position:relative;overflow:hidden;}
+  .scroll-cue .line::after{
+    content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;
+    background:var(--orange);animation:scrollLine 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollLine{0%{top:-100%;}50%{top:0;}100%{top:100%;}}
+
+  /* ---------- reveal system ---------- */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .reveal-scale{opacity:0;transform:scale(0.92);transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1);}
+  .reveal-scale.in{opacity:1;transform:scale(1);}
+  .reveal-left{opacity:0;transform:translateX(-50px);transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1);}
+  .reveal-left.in{opacity:1;transform:translateX(0);}
+  .reveal-right{opacity:0;transform:translateX(50px);transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1);}
+  .reveal-right.in{opacity:1;transform:translateX(0);}
+  .stagger > *{transition-delay:calc(var(--i) * 90ms);}
+
+  /* ---------- SECTION generic ---------- */
+  section{position:relative;padding:130px 0;}
+  .section-head{max-width:640px;margin-bottom:64px;}
+  .section-head h2{font-size:clamp(2.2rem, 4vw, 3.4rem);margin-top:14px;}
+  .section-head p{margin-top:18px;color:var(--ink-soft);font-size:1.05rem;line-height:1.65;}
+
+  /* ---------- SOBRE NOSOTROS ---------- */
+  .about{background:var(--ink);color:var(--cream);border-radius:36px;margin:0 24px;padding:110px 0;}
+  .about .container{max-width:1152px;}
+  .about .eyebrow{color:#d8cfae;}
+  .about .eyebrow::before{background:var(--pink);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+  .about h2{color:var(--cream);font-size:clamp(2rem,3.6vw,2.9rem);margin-top:14px;}
+  .about p.body{margin-top:22px;font-size:1.08rem;line-height:1.75;color:#d8d2c4;max-width:480px;}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:20px;}
+  .stat{border-top:1px solid rgba(250,246,238,0.2);padding-top:18px;}
+  .stat .num{font-family:'Fraunces',serif;font-size:2.6rem;color:var(--green);}
+  .stat .label{font-size:0.82rem;color:#c9c2b1;margin-top:6px;line-height:1.4;}
+  .about-visual{position:relative;}
+  .about-ring{
+    position:absolute;inset:-6%;
+    border:1px dashed rgba(250,246,238,0.25);border-radius:50%;
+    animation:spin 40s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .about-photo{
+    border-radius:24px;overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.5);
+    aspect-ratio:4/5;
+  }
+  .about-photo img{width:100%;height:100%;object-fit:cover;}
+
+  /* ---------- SABORES ---------- */
+  .flavors{background:var(--cream);}
+  .flavor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .flavor-card{
+    background:#fff;border-radius:28px;padding:36px 30px 30px;
+    border:1px solid var(--line);
+    transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s ease, border-color .5s ease;
+    position:relative;overflow:hidden;
+  }
+  .flavor-card::before{
+    content:'';position:absolute;top:-40%;right:-40%;width:70%;height:70%;
+    border-radius:50%;opacity:0.18;filter:blur(30px);transition:transform .6s ease;
+  }
+  .flavor-card:hover{transform:translateY(-12px);box-shadow:var(--shadow);border-color:transparent;}
+  .flavor-card:hover::before{transform:scale(1.3);}
+  .fc-verde::before{background:var(--green);}
+  .fc-jazmin::before{background:var(--pink);}
+  .fc-negro::before{background:var(--orange);}
+
+  .flavor-img{
+    width:100%;aspect-ratio:1/1;border-radius:20px;overflow:hidden;margin-bottom:24px;
+    background:var(--cream-2);position:relative;
+  }
+  .flavor-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .flavor-card:hover .flavor-img img{transform:scale(1.06);}
+
+  .flavor-tag{
+    display:inline-block;font-size:0.68rem;font-weight:800;letter-spacing:0.1em;
+    text-transform:uppercase;padding:6px 14px;border-radius:100px;color:#fff;margin-bottom:14px;
+  }
+  .fc-verde .flavor-tag{background:var(--green-dark);}
+  .fc-jazmin .flavor-tag{background:var(--pink-dark);}
+  .fc-negro .flavor-tag{background:var(--orange-dark);}
+
+  .flavor-card h3{font-size:1.6rem;margin-bottom:12px;}
+  .benefit-list{list-style:none;margin:16px 0 22px;display:flex;flex-direction:column;gap:9px;}
+  .benefit-list li{
+    font-size:0.9rem;color:var(--ink-soft);padding-left:20px;position:relative;line-height:1.4;
+  }
+  .benefit-list li::before{
+    content:'';position:absolute;left:0;top:6px;width:7px;height:7px;border-radius:2px;
+  }
+  .fc-verde .benefit-list li::before{background:var(--green-dark);}
+  .fc-jazmin .benefit-list li::before{background:var(--pink-dark);}
+  .fc-negro .benefit-list li::before{background:var(--orange-dark);}
+
+  .presentations{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;}
+  .pres-pill{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:0.74rem;font-weight:600;color:var(--ink-soft);
+    border:1px solid var(--line);padding:7px 12px;border-radius:100px;
+  }
+  .pres-pill b{color:var(--ink);font-family:'Fraunces',serif;font-weight:600;font-size:0.82rem;}
+
+  /* ---------- PUNTOS DE VENTA ---------- */
+  .points{background:var(--cream-2);}
+  .points-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;}
+  .point-card{
+    background:#fff;border:1px solid var(--line);border-radius:20px;
+    padding:20px 16px 22px;text-align:center;
+    transition:transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease, border-color .4s ease;
+  }
+  .point-card:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:transparent;}
+  .point-logo{
+    width:100%;aspect-ratio:1/1;border-radius:14px;background:var(--cream-2);
+    display:flex;align-items:center;justify-content:center;padding:14px;
+    margin-bottom:14px;overflow:hidden;
+  }
+  .point-logo img{width:100%;height:100%;object-fit:contain;}
+  .point-handle{font-size:0.8rem;font-weight:700;color:var(--ink-soft);margin-bottom:10px;word-break:break-word;}
+  .point-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .point-link{
+    font-size:0.76rem;font-weight:700;color:var(--green-dark);
+    border-bottom:1.5px solid transparent;transition:border-color .3s ease;
+  }
+  .point-link:hover{border-color:var(--green-dark);}
+
+  /* ---------- CTA banda ---------- */
+  .cta-band{
+    text-align:center;padding:90px 0;
+  }
+  .cta-band h2{font-size:clamp(2rem,4.5vw,3.2rem);max-width:760px;margin:0 auto 30px;}
+
+  /* ---------- TESTIMONIOS (marquee) ---------- */
+  .testimonials{background:var(--cream-2);overflow:hidden;}
+  .marquee-row{display:flex;gap:22px;width:max-content;}
+  .marquee-row.r1{animation:scrollLeft 90s linear infinite;}
+  .marquee-row.r2{animation:scrollRight 100s linear infinite;margin-top:22px;}
+  .marquee-track:hover .marquee-row{animation-play-state:paused;}
+  @keyframes scrollLeft{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @keyframes scrollRight{from{transform:translateX(-50%);}to{transform:translateX(0);}}
+
+  .t-card{
+    background:#fff;border-radius:22px;padding:26px;width:340px;flex:none;
+    border:1px solid var(--line);
+  }
+  .t-stars{color:var(--orange);font-size:0.9rem;letter-spacing:2px;margin-bottom:12px;}
+  .t-quote{font-size:0.92rem;line-height:1.55;color:var(--ink-soft);margin-bottom:16px;}
+  .t-name{font-weight:700;font-size:0.88rem;display:flex;align-items:center;gap:10px;}
+  .t-avatar{
+    width:34px;height:34px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;color:#fff;font-size:0.85rem;
+  }
+
+  /* ---------- CONTACTO ---------- */
+  .contact{background:var(--ink);color:var(--cream);border-radius:36px;margin:0 24px 24px;padding:110px 0 70px;}
+  .contact .eyebrow{color:#d8cfae;}
+  .contact .eyebrow::before{background:var(--green);}
+  .contact h2{color:var(--cream);font-size:clamp(2.2rem,4vw,3.4rem);margin-top:14px;max-width:600px;}
+  .contact-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:70px;margin-top:56px;}
+  .contact-cards{display:grid;gap:18px;}
+  .c-card{
+    background:rgba(250,246,238,0.06);border:1px solid rgba(250,246,238,0.15);
+    border-radius:20px;padding:26px 28px;
+    display:flex;align-items:center;gap:18px;
+    transition:background .35s ease, transform .35s ease;
+  }
+  .c-card:hover{background:rgba(250,246,238,0.12);transform:translateX(6px);}
+  .c-icon{
+    width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    font-size:1.2rem;flex:none;
+  }
+  .c-icon.green{background:rgba(167,196,124,0.25);}
+  .c-icon.pink{background:rgba(229,130,192,0.25);}
+  .c-icon.orange{background:rgba(224,138,46,0.25);}
+  .c-label{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:#b9b1a0;}
+  .c-value{font-size:1.02rem;font-weight:600;margin-top:3px;}
+
+  .contact-side{
+    background:rgba(250,246,238,0.05);border:1px solid rgba(250,246,238,0.15);
+    border-radius:24px;padding:34px;
+  }
+  .contact-side h3{color:var(--cream);font-size:1.4rem;margin-bottom:14px;}
+  .contact-side p{color:#c9c2b1;font-size:0.95rem;line-height:1.6;margin-bottom:24px;}
+
+  footer{
+    padding:36px 0 44px;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+    border-top:1px solid rgba(250,246,238,0.12);margin-top:56px;
+  }
+  .footer-social{display:flex;gap:14px;}
+  .footer-social a{
+    width:40px;height:40px;border-radius:50%;border:1px solid rgba(250,246,238,0.25);
+    display:flex;align-items:center;justify-content:center;font-size:0.95rem;
+    transition:background .3s ease, transform .3s ease;
+  }
+  .footer-social a:hover{background:var(--green-dark);transform:translateY(-3px);}
+  .footer-copy{font-size:0.82rem;color:#b9b1a0;}
+
+  .placeholder-note{
+    display:inline-block;font-size:0.72rem;color:var(--orange-dark);
+    border:1px dashed var(--orange);padding:2px 8px;border-radius:6px;margin-left:6px;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 980px){
+    nav ul{display:none;}
+    .nav-toggle{display:block;}
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-visual{height:420px;margin-top:20px;}
+    .hv-1{width:170px;height:250px;}
+    .hv-2{width:190px;height:280px;}
+    .hv-3{width:150px;height:220px;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-visual{order:-1;}
+    .flavor-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .stats{grid-template-columns:1fr 1fr;}
+    .points-grid{grid-template-columns:repeat(3,1fr);}
+  }
+  @media (max-width:560px){
+    section{padding:90px 0;}
+    .about,.contact{margin:0 12px;padding:80px 0;border-radius:26px;}
+    .hero{padding:120px 0 70px;}
+    .btn{padding:14px 24px;font-size:0.88rem;}
+    .t-card{width:280px;}
+    .points-grid{grid-template-columns:repeat(2,1fr);}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="siteNav">
+  <div class="container nav-inner">
+    <a href="#inicio" class="nav-logo">
+      <img src="assets/logo.png" alt="LUÚM Kombucha">
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#sabores">Sabores</a></li>
+        <li><a href="#puntos-venta">Dónde encontrarnos</a></li>
+        <li><a href="#resenas">Reseñas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="https://wa.link/q7rbf6" target="_blank" rel="noopener">Pide ahora</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="hero-grain"></div>
+  <div class="container hero-inner">
+    <div>
+      <div class="eyebrow reveal in">100% Orgánica &amp; Artesanal</div>
+      <h1 class="reveal in">Kombucha<br><em>para ti</em>, hecha con té.</h1>
+      <p class="lede reveal in" style="transition-delay:120ms">
+        LUÚM elabora bebidas no alcohólicas fermentadas a base de té — naturales, vivas y pensadas
+        para acompañar tu bienestar todos los días.
+      </p>
+      <div class="hero-ctas reveal in" style="transition-delay:220ms">
+        <a href="https://wa.link/q7rbf6" target="_blank" rel="noopener" class="btn btn-primary">Recíbelo hasta tu casa</a>
+        <a href="#sabores" class="btn btn-outline">Ver sabores</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-badge badge-organic reveal-right in" style="transition-delay:300ms"><span class="dot"></span> Fermentado con té real</div>
+      <img class="hv-1 reveal in" src="assets/te-jazmin.png" alt="Kombucha LUÚM sabor Té de Jazmín" style="transition-delay:80ms">
+      <img class="hv-2 reveal in" src="assets/te-verde-2.png" alt="Kombucha LUÚM sabor Té Verde" style="transition-delay:200ms">
+      <img class="hv-3 reveal in" src="assets/te-negro.png" alt="Kombucha LUÚM sabor Té Negro" style="transition-delay:320ms">
+      <div class="hero-badge badge-artesanal reveal-left in" style="transition-delay:400ms"><span class="dot" style="background:var(--pink-dark)"></span> Aguascalientes, Ags.</div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+</section>
+
+<section class="about" id="nosotros">
+  <div class="container about-grid">
+    <div>
+      <div class="eyebrow reveal">Nuestra historia</div>
+      <h2 class="reveal">Bebidas fermentadas, vivas y honestas</h2>
+      <p class="body reveal" style="transition-delay:100ms">
+        En LUÚM preparamos kombucha 100% orgánica y artesanal, fermentada lentamente a base de té,
+        sin atajos ni ingredientes que no reconozcas. Tres sabores, un mismo propósito: que cuidarte
+        también sepa rico.
+      </p>
+      <div class="stats stagger">
+        <div class="stat reveal" style="--i:0"><div class="num" data-count="3">0</div><div class="label">Sabores artesanales</div></div>
+        <div class="stat reveal" style="--i:1"><div class="num" data-count="4">0</div><div class="label">Presentaciones por sabor</div></div>
+        <div class="stat reveal" style="--i:2"><div class="num" data-count="100">0</div><div class="label">% orgánica y artesanal</div></div>
+      </div>
+    </div>
+    <div class="about-visual reveal-scale">
+      <div class="about-ring"></div>
+      <div class="about-photo">
+        <img src="assets/te-negro.png" alt="Botella de Kombucha LUÚM sabor Té Negro">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flavors" id="sabores">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Sabores</div>
+      <h2>Elige tu fermentado</h2>
+      <p>Cada sabor parte de un té distinto y trae sus propios beneficios. Disponibles en cuatro presentaciones: Mini 500ml, PET 1LT, Refill 1LT y Envase de vidrio.</p>
+    </div>
+
+    <div class="flavor-grid stagger">
+
+      <div class="flavor-card fc-verde reveal" style="--i:0">
+        <span class="flavor-tag">Té Verde</span>
+        <div class="flavor-img"><img src="assets/te-verde-2.png" alt="Kombucha LUÚM sabor Té Verde"></div>
+        <h3>Té Verde</h3>
+        <ul class="benefit-list">
+          <li>Ayuda a bajar de peso</li>
+          <li>Ayuda a prevenir enfermedades del corazón</li>
+          <li>Ayuda a prevenir gripes</li>
+          <li>Ayuda a controlar la diabetes</li>
+          <li>Ayuda a mejorar la concentración</li>
+          <li>Ayuda a controlar la presión</li>
+        </ul>
+        <div class="presentations">
+          <span class="pres-pill">Mini 500ml <b>$70</b></span>
+          <span class="pres-pill">PET 1LT <b>$120</b></span>
+          <span class="pres-pill">Refill 1LT <b>$110</b></span>
+          <span class="pres-pill">Envase vidrio <b>$210</b></span>
+        </div>
+      </div>
+
+      <div class="flavor-card fc-jazmin reveal" style="--i:1">
+        <span class="flavor-tag">Té de Jazmín</span>
+        <div class="flavor-img"><img src="assets/te-jazmin.png" alt="Kombucha LUÚM sabor Té de Jazmín"></div>
+        <h3>Té de Jazmín</h3>
+        <ul class="benefit-list">
+          <li>Ayuda a controlar el estrés y la presión</li>
+          <li>Bueno para la salud oral</li>
+          <li>Ayuda a controlar el colesterol</li>
+          <li>Ayuda a bajar de peso</li>
+          <li>Ayuda a mejorar la circulación</li>
+          <li>Ayuda a controlar la diabetes</li>
+        </ul>
+        <div class="presentations">
+          <span class="pres-pill">Mini 500ml <b>$70</b></span>
+          <span class="pres-pill">PET 1LT <b>$120</b></span>
+          <span class="pres-pill">Refill 1LT <b>$110</b></span>
+          <span class="pres-pill">Envase vidrio <b>$210</b></span>
+        </div>
+      </div>
+
+      <div class="flavor-card fc-negro reveal" style="--i:2">
+        <span class="flavor-tag">Té Negro</span>
+        <div class="flavor-img"><img src="assets/te-negro.png" alt="Kombucha LUÚM sabor Té Negro"></div>
+        <h3>Té Negro</h3>
+        <ul class="benefit-list">
+          <li>Ayuda a la digestión</li>
+          <li>Ayuda a controlar la diabetes</li>
+          <li>Ayuda a combatir el acné</li>
+          <li>Ayuda a disminuir el colesterol</li>
+          <li>Antioxidante natural</li>
+          <li>Antidepresivo natural</li>
+        </ul>
+        <div class="presentations">
+          <span class="pres-pill">Mini 500ml <b>$70</b></span>
+          <span class="pres-pill">PET 1LT <b>$120</b></span>
+          <span class="pres-pill">Refill 1LT <b>$110</b></span>
+          <span class="pres-pill">Envase vidrio <b>$210</b></span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="points" id="puntos-venta">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Dónde encontrarnos</div>
+      <h2>También nos encuentras en estos lugares</h2>
+      <p>Además de los pedidos a domicilio, distribuimos LUÚM Kombucha en estos restaurantes y puntos de venta de Aguascalientes.</p>
+    </div>
+
+    <div class="points-grid stagger">
+
+      <div class="point-card reveal" style="--i:0">
+        <div class="point-logo"><img src="assets/puntos-venta/tuesdaysnfridays.png" alt="Logo de @tuesdaysnfridays" loading="lazy"></div>
+        <div class="point-handle">@tuesdaysnfridays</div>
+        <div class="point-links"><a class="point-link" href="https://maps.app.goo.gl/W2os2khrzung12TV8" target="_blank" rel="noopener">📍 Ver ubicación</a></div>
+      </div>
+
+      <div class="point-card reveal" style="--i:1">
+        <div class="point-logo"><img src="assets/puntos-venta/malaikacasapoke.png" alt="Logo de @malaikacasapoke" loading="lazy"></div>
+        <div class="point-handle">@malaikacasapoke</div>
+        <div class="point-links"><a class="point-link" href="https://maps.app.goo.gl/AvnhKNtatf1rZxDD8" target="_blank" rel="noopener">📍 Ver ubicación</a></div>
+      </div>
+
+      <div class="point-card reveal" style="--i:2">
+        <div class="point-logo"><img src="assets/puntos-venta/culto.aw.png" alt="Logo de @culto.aw" loading="lazy"></div>
+        <div class="point-handle">@culto.aw</div>
+        <div class="point-links"><a class="point-link" href="https://maps.app.goo.gl/ccoV5nmx3LqaU7s5A" target="_blank" rel="noopener">📍 Ver ubicación</a></div>
+      </div>
+
+      <div class="point-card reveal" style="--i:3">
+        <div class="point-logo"><img src="assets/puntos-venta/wonderfit.ags.png" alt="Logo de @wonderfit.ags" loading="lazy"></div>
+        <div class="point-handle">@wonderfit.ags</div>
+        <div class="point-links"><a class="point-link" href="https://maps.app.goo.gl/dCbhHP9kpei12bg79" target="_blank" rel="noopener">📍 Ver ubicación</a></div>
+      </div>
+
+      <div class="point-card reveal" style="--i:4">
+        <div class="point-logo"><img src="assets/puntos-venta/beehealthybymalulu.png" alt="Logo de @beehealthybymalulu" loading="lazy"></div>
+        <div class="point-handle">@beehealthybymalulu</div>
+        <div class="point-links"><a class="point-link" href="https://maps.app.goo.gl/uLqZrKHHiKNt9RFn9" target="_blank" rel="noopener">📍 Ver ubicación</a></div>
+      </div>
+
+      <div class="point-card reveal" style="--i:5">
+        <div class="point-logo"><img src="assets/puntos-venta/powersthenics_mx.png" alt="Logo de @powersthenics_mx" loading="lazy"></div>
+        <div class="point-handle">@powersthenics_mx</div>
+        <div class="point-links"><a class="point-link" href="https://maps.app.goo.gl/pdj2LemToJQqkkFs6" target="_blank" rel="noopener">📍 Ver ubicación</a></div>
+      </div>
+
+      <div class="point-card reveal" style="--i:6">
+        <div class="point-logo"><img src="assets/puntos-venta/verdeauraa.png" alt="Logo de @verdeauraa" loading="lazy"></div>
+        <div class="point-handle">@verdeauraa</div>
+        <div class="point-links"><a class="point-link" href="https://maps.app.goo.gl/bGbLKq452B2Pr1oYA" target="_blank" rel="noopener">📍 Ver ubicación</a></div>
+      </div>
+
+      <div class="point-card reveal" style="--i:7">
+        <div class="point-logo"><img src="assets/puntos-venta/elhumaderodelufasama.png" alt="Logo de @elhumaderodelufasama" loading="lazy"></div>
+        <div class="point-handle">@elhumaderodelufasama</div>
+        <div class="point-links"><a class="point-link" href="https://maps.app.goo.gl/sSu3VGRaJ7oR81W46" target="_blank" rel="noopener">📍 Ver ubicación</a></div>
+      </div>
+
+      <div class="point-card reveal" style="--i:8">
+        <div class="point-logo"><img src="assets/puntos-venta/lotuscoffeesociety.png" alt="Logo de @lotuscoffeesociety" loading="lazy"></div>
+        <div class="point-handle">@lotuscoffeesociety</div>
+        <div class="point-links"><a class="point-link" href="https://maps.app.goo.gl/a8kXZusrj8yqoQvz7" target="_blank" rel="noopener">📍 Ver ubicación</a></div>
+      </div>
+
+      <div class="point-card reveal" style="--i:9">
+        <div class="point-logo"><img src="assets/puntos-venta/tocomaderabrunch.png" alt="Logo de @tocomaderabrunch" loading="lazy"></div>
+        <div class="point-handle">@tocomaderabrunch</div>
+        <div class="point-links"><a class="point-link" href="https://maps.app.goo.gl/fm9rL27AyiTEhfZa9" target="_blank" rel="noopener">📍 Ver ubicación</a></div>
+      </div>
+
+      <div class="point-card reveal" style="--i:10">
+        <div class="point-logo"><img src="assets/puntos-venta/elyuca_ags.png" alt="Logo de @elyuca_ags" loading="lazy"></div>
+        <div class="point-handle">@elyuca_ags</div>
+        <div class="point-links">
+          <a class="point-link" href="https://maps.app.goo.gl/iRaAfEQB16mehPHJA" target="_blank" rel="noopener">📍 Sucursal 1</a>
+          <a class="point-link" href="https://maps.app.goo.gl/yf8WLNjvDpwYmD4D9" target="_blank" rel="noopener">📍 Sucursal 2</a>
+        </div>
+      </div>
+
+      <div class="point-card reveal" style="--i:11">
+        <div class="point-logo"><img src="assets/puntos-venta/fruteriacalifornia.png" alt="Logo de @fruteriacalifornia" loading="lazy"></div>
+        <div class="point-handle">@fruteriacalifornia</div>
+        <div class="point-links">
+          <a class="point-link" href="https://maps.app.goo.gl/W1yYTy7L6n6hgR4X6" target="_blank" rel="noopener">📍 Sucursal 1</a>
+          <a class="point-link" href="https://maps.app.goo.gl/FPFTsJJDZqtkDnw17" target="_blank" rel="noopener">📍 Sucursal 2</a>
+        </div>
+      </div>
+
+      <div class="point-card reveal" style="--i:12">
+        <div class="point-logo"><img src="assets/puntos-venta/crave_ags.png" alt="Logo de @crave_ags" loading="lazy"></div>
+        <div class="point-handle">@crave_ags</div>
+        <div class="point-links"><a class="point-link" href="https://maps.app.goo.gl/7cdxhWoUntdp3HUU7" target="_blank" rel="noopener">📍 Ver ubicación</a></div>
+      </div>
+
+      <div class="point-card reveal" style="--i:13">
+        <div class="point-logo"><img src="assets/puntos-venta/democafe.mx.png" alt="Logo de @democafe.mx" loading="lazy"></div>
+        <div class="point-handle">@democafe.mx</div>
+        <div class="point-links"><a class="point-link" href="https://maps.app.goo.gl/VZDXUPAGmdjn97D27" target="_blank" rel="noopener">📍 Ver ubicación</a></div>
+      </div>
+
+      <div class="point-card reveal" style="--i:14">
+        <div class="point-logo"><img src="assets/puntos-venta/crumbleco_.png" alt="Logo de @crumbleco_" loading="lazy"></div>
+        <div class="point-handle">@crumbleco_</div>
+        <div class="point-links">
+          <a class="point-link" href="https://maps.app.goo.gl/NW5AvEAiHbV8sbGd6" target="_blank" rel="noopener">📍 Sucursal 1</a>
+          <a class="point-link" href="https://maps.app.goo.gl/UU6Toi712HqrzLmx5" target="_blank" rel="noopener">📍 Sucursal 2</a>
+        </div>
+      </div>
+
+      <div class="point-card reveal" style="--i:15">
+        <div class="point-logo"><img src="assets/puntos-venta/munch.brunchandmarket.png" alt="Logo de @munch.brunchandmarket" loading="lazy"></div>
+        <div class="point-handle">@munch.brunchandmarket</div>
+        <div class="point-links"><a class="point-link" href="https://maps.app.goo.gl/FcyncqrRxfcJg1uB8" target="_blank" rel="noopener">📍 Ver ubicación</a></div>
+      </div>
+
+      <div class="point-card reveal" style="--i:16">
+        <div class="point-logo"><img src="assets/puntos-venta/miravelasags.png" alt="Logo de @miravelasags" loading="lazy"></div>
+        <div class="point-handle">@miravelasags</div>
+        <div class="point-links"><a class="point-link" href="https://maps.app.goo.gl/ERxia63BqP93wKeLA" target="_blank" rel="noopener">📍 Ver ubicación</a></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container">
+    <h2 class="reveal-scale">¿Listo para tu primer LUÚM?</h2>
+    <div class="hero-ctas reveal" style="justify-content:center;transition-delay:120ms">
+      <a href="https://wa.link/q7rbf6" target="_blank" rel="noopener" class="btn btn-primary">Recíbelo hasta tu casa</a>
+      <a href="https://www.instagram.com/luumkombucha/" target="_blank" rel="noopener" class="btn btn-outline">Síguenos en Instagram</a>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="resenas">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Reseñas</div>
+      <h2>Lo que dice quien ya lo prueba</h2>
+      <p>Reseñas reales de clientes de LUÚM Kombucha.</p>
+    </div>
+  </div>
+  <div class="marquee-track">
+    <div class="marquee-row r1" id="row1"></div>
+    <div class="marquee-row r2" id="row2"></div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="container">
+    <div class="eyebrow reveal">Contacto</div>
+    <h2 class="reveal">Pide tu kombucha, la llevamos a tu puerta</h2>
+
+    <div class="contact-grid">
+      <div class="contact-cards stagger">
+        <div class="c-card reveal" style="--i:0">
+          <div class="c-icon green">📍</div>
+          <div>
+            <div class="c-label">Ubicación</div>
+            <div class="c-value">Aguascalientes, Ags. — solo pedidos a domicilio</div>
+          </div>
+        </div>
+        <div class="c-card reveal" style="--i:1">
+          <div class="c-icon pink">📞</div>
+          <div>
+            <div class="c-label">Teléfono</div>
+            <div class="c-value">449 138 8969</div>
+          </div>
+        </div>
+        <div class="c-card reveal" style="--i:2">
+          <div class="c-icon orange">💬</div>
+          <div>
+            <div class="c-label">WhatsApp</div>
+            <div class="c-value">Pide directo por chat</div>
+          </div>
+        </div>
+        <div class="c-card reveal" style="--i:3">
+          <div class="c-icon green">📷</div>
+          <div>
+            <div class="c-label">Instagram</div>
+            <div class="c-value">@luumkombucha</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-side reveal-right">
+        <h3>Haz tu pedido</h3>
+        <p>Elige tu sabor y presentación (Mini 500ml, PET 1LT, Refill 1LT o Envase de vidrio) y coordinamos la entrega a domicilio en Aguascalientes.</p>
+        <a href="https://wa.link/q7rbf6" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;justify-content:center;">Escribir por WhatsApp</a>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-copy">© <span id="year"></span> LUÚM Kombucha. Todos los derechos reservados.</div>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/luumkombucha/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+        <a href="https://wa.link/q7rbf6" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+      </div>
+    </footer>
+  </div>
+</section>
+
+<script>
+(function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* nav scroll state */
+  const nav = document.getElementById('siteNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive:true });
+
+  /* mobile nav */
+  const toggle = document.getElementById('navToggle');
+  const navUl = document.querySelector('nav ul');
+  toggle.addEventListener('click', () => {
+    const open = navUl.style.display === 'flex';
+    navUl.style.cssText = open ? '' : 'display:flex;position:fixed;top:70px;left:16px;right:16px;flex-direction:column;background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:20px;gap:16px;box-shadow:0 20px 40px -20px rgba(0,0,0,0.3);';
+  });
+  navUl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { navUl.style.display = ''; }));
+
+  /* reveal on scroll */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.18, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal, .reveal-scale, .reveal-left, .reveal-right').forEach(el => io.observe(el));
+
+  /* counters */
+  const counters = document.querySelectorAll('[data-count]');
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      const target = parseInt(e.target.getAttribute('data-count'), 10);
+      const dur = 1400;
+      const start = performance.now();
+      function tick(now){
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        e.target.textContent = Math.round(eased * target);
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => cio.observe(c));
+
+  /* testimonials data + marquee build */
+  const testimonials = [
+    {name:"Alejandro Lozano", stars:5, flavor:"Té Verde", quote:"Tengo un mes viniendo por el té verde antes de entrar a trabajar. Me siento con muchísima más concentración en la oficina y ya no me da el bajón de las 12."},
+    {name:"Sofía Romo", stars:5, flavor:"Té Verde", quote:"Excelente opción si estás cuidando la línea. El té verde de aquí no es amargo como en otros lados, se nota que usan buena planta."},
+    {name:"Martín Esparza", stars:4, flavor:"Té Verde", quote:"Me lo recomendaron para controlar la presión y la verdad me ha funcionado muy bien como complemento. Sabor muy limpio y refrescante."},
+    {name:"Gabriela Macías", stars:5, flavor:"Té Verde", quote:"Mi favorito es el té verde frío. Siento que me ha ayudado a desinflamar y a bajar de peso combinado con el gym."},
+    {name:"Juan Carlos Medina", stars:5, flavor:"Té Verde", quote:"Ideal para los que somos propensos a enfermarnos de la garganta con los cambios de clima; desde que lo tomo no me ha dado ni una gripa."},
+    {name:"Fernanda Jiménez", stars:5, flavor:"Té Verde", quote:"Para los que tenemos diabetes es un dolor de cabeza encontrar bebidas sin azúcar que sepan ricas. El té verde de aquí es un 10 de 10."},
+    {name:"Diego Valenzuela", stars:4, flavor:"Té Verde", quote:"Muy rico el té verde, se siente súper natural. A veces se llena un poco a hora pico, pero vale la pena la espera."},
+    {name:"Mariana Orozco", stars:5, flavor:"Té de Jazmín", quote:"El té de jazmín es una joya para relajarse. Pasar por uno de estos me cambia el día. El aroma es riquísimo."},
+    {name:"Ricardo Padilla", stars:5, flavor:"Té de Jazmín", quote:"Tengo problemas de circulación y me recomendaron el jazmín. Está súper fresco y no cae nada pesado. El precio muy justo."},
+    {name:"Estefanía Márquez", stars:5, flavor:"Té de Jazmín", quote:"Me encanta el toque del té de jazmín, deja un aliento súper fresco y floral. Mi spot favorito de la semana."},
+    {name:"Arturo Muñoz", stars:4, flavor:"Té de Jazmín", quote:"Buenísimo el de jazmín. A mi esposa le ayuda con el colesterol y a mí me quita el estrés del trabajo."},
+    {name:"Andrea Castorena", stars:5, flavor:"Té de Jazmín", quote:"Amo el té de jazmín, sabor súper sutil y de verdad relaja muchísimo. Ideal para media tarde."},
+    {name:"Jorge Alberto Silva", stars:5, flavor:"Té de Jazmín", quote:"El de jazmín frío es otra cosa. Para el calor cae de perlas y me ayuda a controlar la presión."},
+    {name:"Claudia Tiscareño", stars:5, flavor:"Té Negro", quote:"El té negro es mi salvación después de comer. Tenía digestión pesada y desde que lo tomo me siento súper ligera."},
+    {name:"Luis Fernando Ruiz", stars:5, flavor:"Té Negro", quote:"Cambié el café de la tarde por el té negro porque es antioxidante natural y me da la misma energía sin ansiedad."},
+    {name:"Mónica Elizondo", stars:4, flavor:"Té Negro", quote:"Empecé a tomarlo por el acné y la verdad he notado cambios. El sabor es fuerte pero te acostumbras rápido."},
+    {name:"Héctor Saldívar", stars:5, flavor:"Té Negro", quote:"Fui por recomendación médica para bajar el colesterol de forma natural y me ha sentado de maravilla."},
+    {name:"Paulina Serna", stars:5, flavor:"Té Negro", quote:"El té negro bien frío es lo mejor del mundo, funciona como antidepresivo natural. ¡Me encanta!"},
+    {name:"Rogelio Delgado", stars:5, flavor:"Té Negro", quote:"Un negocio local que vale la pena apoyar. El té negro está concentrado en su punto, nada rebajado con agua."},
+    {name:"Karla Leticia Reyes", stars:5, flavor:"Té de Jazmín", quote:"Amo que todas las opciones sean 100% naturales. Mi favorito es el de jazmín para el estrés. Servicio súper rápido."},
+    {name:"Mauricio Ponce", stars:4, flavor:"Té Negro", quote:"Están muy ricas las bebidas. Yo me llevo el té negro para la digestión y mi novia el verde para bajar de peso."},
+    {name:"Verónica Alaniz", stars:5, flavor:"Té de Jazmín", quote:"Se siente el beneficio a la salud desde la primera semana. Tomo el jazmín para la circulación y me ha ayudado."},
+    {name:"César Augusto Trejo", stars:5, flavor:"Té Verde", quote:"Súper limpio el lugar y bebidas preparadas al momento. Tienen las propiedades de cada té muy claras en el menú."},
+    {name:"Beatriz Adriana Aguilar", stars:5, flavor:"Té de Jazmín", quote:"La mejor opción de bebidas saludables en Aguascalientes. El jazmín es delicioso y el negro cae súper bien al estómago."},
+    {name:"Gerardo Esquivel", stars:4, flavor:"Té Negro", quote:"Bebidas muy ricas y naturales, perfectas para cuidarse de la diabetes o la presión sin dejar de tomar algo con buen sabor."}
+  ];
+
+  const colors = ['green-dark','pink-dark','orange-dark'];
+  function starString(n){ return '★'.repeat(n) + '☆'.repeat(5-n); }
+  function initials(name){ return name.split(' ').map(w=>w[0]).slice(0,2).join(''); }
+  function cardHTML(t, idx){
+    const c = colors[idx % 3];
+    return `<div class="t-card">
+      <div class="t-stars">${starString(t.stars)}</div>
+      <div class="t-quote">"${t.quote}"</div>
+      <div class="t-name">
+        <span class="t-avatar" style="background:var(--${c})">${initials(t.name)}</span>
+        <span>${t.name} · <span style="font-weight:500;color:var(--ink-soft)">${t.flavor}</span></span>
+      </div>
+    </div>`;
+  }
+
+  const half = Math.ceil(testimonials.length / 2);
+  const rowAData = testimonials.slice(0, half);
+  const rowBData = testimonials.slice(half);
+
+  const row1 = document.getElementById('row1');
+  const row2 = document.getElementById('row2');
+  const html1 = rowAData.map((t,i)=>cardHTML(t,i)).join('');
+  const html2 = rowBData.map((t,i)=>cardHTML(t,i)).join('');
+  row1.innerHTML = html1 + html1;
+  row2.innerHTML = html2 + html2;
+})();
+</script>
+
+</body>
+</html>
